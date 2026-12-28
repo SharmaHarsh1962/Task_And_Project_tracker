@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 
 namespace Task_And_Project_tracker
 {
@@ -46,6 +47,10 @@ namespace Task_And_Project_tracker
                 {
                     Console.WriteLine("Error: " + ex.Message);
                 }
+                catch (IOException ex)                              
+                {
+                    Console.WriteLine("File error: " + ex.Message);
+                }                                                   
             }
 
             Console.WriteLine("Goodbye!");

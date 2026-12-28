@@ -1,12 +1,18 @@
 ﻿using System;
+using System.Text.Json.Serialization;                
 
 namespace Task_And_Project_tracker
 {
+    [JsonDerivedType(typeof(TaskItem), "task")]      
+    [JsonDerivedType(typeof(BugTask), "bug")]        
     public class TaskItem : WorkItem
     {
         private string _assignee = "";
+
         public DateTime DueDate { get; set; }
         public Priority Priority { get; set; }
+
+        [JsonInclude]                               
         public WorkStatus Status { get; private set; }
 
         public string Assignee
@@ -20,6 +26,7 @@ namespace Task_And_Project_tracker
             }
         }
 
+        [JsonConstructor]                            
         public TaskItem(int id, string title, DateTime dueDate, Priority priority, string assignee)
             : base(id, title)
         {
@@ -28,6 +35,7 @@ namespace Task_And_Project_tracker
             Assignee = assignee;
             Status = WorkStatus.ToDo;
         }
+
         public TaskItem(int id, string title, DateTime dueDate, Priority priority)
             : this(id, title, dueDate, priority, "Unassigned")
         {

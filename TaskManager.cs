@@ -5,7 +5,16 @@ namespace Task_And_Project_tracker
 {
     public class TaskManager
     {
-        private List<TaskItem> _tasks = new List<TaskItem>();
+        private List<TaskItem> _tasks;
+        private IRepository<TaskItem> _repository;
+        private FileLogger _logger;
+
+        public TaskManager(IRepository<TaskItem> repository, FileLogger logger)
+        {
+            _repository = repository;
+            _logger = logger;
+            _tasks = _repository.Load();
+        }
 
         public int GetNextId()
         {
@@ -26,6 +35,8 @@ namespace Task_And_Project_tracker
                     throw new InvalidTaskException("Task ID " + newTask.Id + " already exists.");
             }
             _tasks.Add(newTask);
+            _repository.Save(_tasks);
+            _logger.Log("Task created: " + newTask.GetSummary());
         }
 
         public TaskItem FindById(int id)
@@ -45,12 +56,16 @@ namespace Task_And_Project_tracker
             task.DueDate = dueDate;
             task.Priority = priority;
             task.Assignee = assignee;
+            _repository.Save(_tasks);
+            _logger.Log("Task updated: " + task.GetSummary());
         }
 
         public void UpdateStatus(int id, WorkStatus newStatus)
         {
             TaskItem task = FindById(id);
             task.UpdateStatus(newStatus);
+            _repository.Save(_tasks);
+            _logger.Log("Status changed: T-" + id + " is now " + newStatus);
         }
 
         public List<TaskItem> GetAll()
