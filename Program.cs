@@ -7,29 +7,23 @@ namespace Task_And_Project_tracker
     {
         static void Main(string[] args)
         {
-            DateTime today = new DateTime(2027, 1, 10);
+            TaskManager manager = new TaskManager();
 
-            TaskItem task1 = new TaskItem(1, "Write sort routine", new DateTime(2027, 1, 5), Priority.High, "Asha");
-            TaskItem task2 = new TaskItem(2, "Plan report layout", new DateTime(2027, 1, 15), Priority.Low);
+            manager.AddTask(new TaskItem(manager.GetNextId(), "Write sort routine", new DateTime(2027, 1, 5), Priority.High, "Asha"));
+            manager.AddTask(new BugTask(manager.GetNextId(), "Menu closes early", new DateTime(2027, 1, 4), Priority.High, "Ben", "Enter a letter in the menu"));
+            manager.AddTask(new TaskItem(manager.GetNextId(), "Plan report layout", new DateTime(2027, 1, 15), Priority.Low));
 
-            Console.WriteLine(task1.GetSummary());
-            Console.WriteLine(task2.GetSummary());
-            Console.WriteLine("Task 1 overdue? " + task1.IsOverdue(today));
+            manager.UpdateStatus(1, WorkStatus.InProgress);
+            manager.UpdateTask(3, "Design report layout", new DateTime(2027, 1, 12), Priority.Medium, "Chloe");
 
-            task1.UpdateStatus(WorkStatus.Done);
-            Console.WriteLine("Task 1 overdue after Done? " + task1.IsOverdue(today));
+            foreach (TaskItem task in manager.GetAll())
+            {
+                Console.WriteLine(task.GetSummary());
+            }
 
             try
             {
-                task1.Title = "";
-            }
-            catch (InvalidTaskException ex)
-            {
-                Console.WriteLine("Error: " + ex.Message);
-            }
-            try
-            {
-                task1.Assignee = "";
+                manager.UpdateStatus(99, WorkStatus.Done);
             }
             catch (InvalidTaskException ex)
             {
